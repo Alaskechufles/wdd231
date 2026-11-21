@@ -1,26 +1,14 @@
-// Scripts for the Directory page
+// Scripts for the Directory page (needs members.js)
 
-const url = "data/members.json";
 const membersContainer = document.querySelector("#members");
 const gridButton = document.querySelector("#grid");
 const listButton = document.querySelector("#list");
 
-// Membership levels used in members.json (1 = member, 2 = silver, 3 = gold)
-const membershipLevels = {
-  1: "Member",
-  2: "Silver Member",
-  3: "Gold Member"
-};
-
-/* Get the members data */
-async function getMembers() {
+/* Load the members and display them */
+async function loadDirectory() {
   try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-    const data = await response.json();
-    displayMembers(data.members);
+    const members = await getMembers();
+    displayMembers(members);
   } catch (error) {
     membersContainer.innerHTML = "<p>Sorry, the directory could not be loaded right now.</p>";
     console.error(error);
@@ -54,4 +42,4 @@ function showView(view) {
 gridButton.addEventListener("click", () => showView("grid"));
 listButton.addEventListener("click", () => showView("list"));
 
-getMembers();
+loadDirectory();

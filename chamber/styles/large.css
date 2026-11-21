@@ -18,6 +18,42 @@
   }
 
   /* ------------------------------------------------------ */
+  /* Home Page: 3-column layout */
+  .home {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "hero hero hero"
+      "events weather forecast"
+      "spotlights spotlights spotlights";
+  }
+
+  /* Hero: text and call to action over the image */
+  .hero {
+    position: relative;
+  }
+
+  .hero img {
+    border-radius: var(--radius);
+  }
+
+  .hero-content {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    max-width: 440px;
+    background-color: var(--overlay-color);
+    color: var(--text-color);
+    text-align: left;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px var(--shadow-color);
+  }
+
+  .hero-content h1 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+  }
+
+  /* ------------------------------------------------------ */
   /* Directory Page - List view as a table-like row */
   .list section {
     display: grid;

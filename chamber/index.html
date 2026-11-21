@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arequipa Chamber of Commerce | Local Business Hub</title>
+  <meta name="description"
+    content="Arequipa Chamber of Commerce: local events, business networking, member spotlights and resources to help businesses grow in Arequipa, Peru.">
+  <meta name="author" content="Diego Andres Huarsaya Cruz">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Open Graph (preview when the page is shared on social media) -->
+  <meta property="og:title" content="Arequipa Chamber of Commerce | Local Business Hub">
+  <meta property="og:description"
+    content="Join the Arequipa Chamber of Commerce to connect with local business leaders, discover upcoming events and promote your company in Arequipa, Peru.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alaskechufles.github.io/wdd231/chamber/images/og-image.png">
+  <meta property="og:url" content="https://alaskechufles.github.io/wdd231/chamber/index.html">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <!-- Scripts -->
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/members.js" defer></script>
+  <script src="scripts/spotlights.js" defer></script>
+  <script src="scripts/weather.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Arequipa Chamber of Commerce logo" width="60" height="60">
+        <span>
+          <span class="brand-name">Arequipa</span>
+          <span class="brand-subtitle">Chamber of Commerce</span>
+        </span>
+      </a>
+      <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+      <nav id="primary-nav">
+        <ul>
+          <li class="active"><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="directory.html">Directory</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="discover.html">Discover</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="home">
+    <section class="hero">
+      <img src="images/hero.svg"
+        alt="Illustration of Arequipa with the Misti volcano, the Chachani and the sillar cathedral" width="1200"
+        height="500">
+      <div class="hero-content">
+        <h1>Grow your business in Arequipa</h1>
+        <p>Connect with local business leaders, events and resources in the White City.</p>
+        <a href="join.html" class="cta">Join the Chamber</a>
+      </div>
+    </section>
+
+    <section class="card events">
+      <h2>Upcoming Events</h2>
+      <ul class="event-list">
+        <li>
+          <time datetime="2026-11-27"><span>27</span> Nov</time>
+          <div>
+            <h3>Networking Breakfast</h3>
+            <p>Meet other business owners over coffee. Chamber office, 8:00 a.m.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-04"><span>04</span> Dec</time>
+          <div>
+            <h3>Digital Marketing Workshop</h3>
+            <p>Learn how to promote your business online. Free for members.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-12"><span>12</span> Dec</time>
+          <div>
+            <h3>Christmas Local Fair</h3>
+            <p>Shop local at the Plaza de Armas with more than 40 member businesses.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card weather">
+      <h2>Current Weather</h2>
+      <div id="current-weather" class="weather-now">
+        <p>Loading weather...</p>
+      </div>
+    </section>
+
+    <section class="card forecast">
+      <h2>3-Day Forecast</h2>
+      <ul id="forecast" class="forecast-list">
+        <li>Loading forecast...</li>
+      </ul>
+    </section>
+
+    <section class="spotlights">
+      <h2>Member Spotlights</h2>
+      <div id="spotlight-cards" class="spotlight-cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-contact">
+        <p class="footer-title">Arequipa Chamber of Commerce</p>
+        <address>
+          Calle La Merced 101<br>
+          Arequipa, Peru<br>
+          <a href="tel:+51987654321">+51 987654321</a><br>
+          <a href="mailto:info@aqpchamber.pe">info@aqpchamber.pe</a>
+        </address>
+      </div>
+
+      <div class="social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+          <img src="images/facebook.png" alt="Facebook" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <img src="images/instagram.png" alt="Instagram" width="32" height="32">
+        </a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener">
+          <img src="images/twitter.png" alt="Twitter" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <img src="images/linkedin.png" alt="LinkedIn" width="32" height="32">
+        </a>
+      </div>
+
+      <div class="footer-info">
+        <p>WDD 231 - Web Frontend Development I</p>
+        <p>Diego Andres Huarsaya Cruz</p>
+        <p>&copy; <span id="currentyear"></span> Arequipa Chamber of Commerce</p>
+        <p id="lastModified"></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9CBE0"/>
+      <stop offset="1" stop-color="#F6E7D4"/>
+    </linearGradient>
+    <g id="palm">
+      <path d="M-3 60 Q0 30 0 0" fill="none" stroke="#8B6B4A" stroke-width="6"/>
+      <g fill="#4F7A3A">
+        <path d="M0 0 Q-25 -18 -48 -4 Q-24 -10 0 0 Z"/>
+        <path d="M0 0 Q25 -18 48 -4 Q24 -10 0 0 Z"/>
+        <path d="M0 0 Q-12 -30 -30 -36 Q-10 -22 0 0 Z"/>
+        <path d="M0 0 Q12 -30 30 -36 Q10 -22 0 0 Z"/>
+        <path d="M0 0 Q-20 4 -36 22 Q-16 6 0 0 Z"/>
+        <path d="M0 0 Q20 4 36 22 Q16 6 0 0 Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Sky and sun -->
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <circle cx="1000" cy="120" r="46" fill="#E9C46A"/>
+
+  <!-- Chachani -->
+  <path d="M0 390 L0 300 L60 275 L140 215 L190 190 L230 200 L270 175 L320 195 L380 240 L450 290 L520 340 L520 390 Z" fill="#8C9BB5"/>
+  <path d="M165 203 L190 190 L230 200 L216 208 L198 202 L180 212 Z M250 186 L270 175 L300 186 L286 193 L270 187 L258 193 Z" fill="#FFFFFF"/>
+
+  <!-- Pichu Pichu -->
+  <path d="M800 340 L870 285 L910 292 L950 262 L990 278 L1030 255 L1080 280 L1130 268 L1200 300 L1200 390 L800 390 Z" fill="#8C9BB5"/>
+
+  <!-- Misti -->
+  <path d="M409 390 L640 110 L700 110 L947 390 Z" fill="#5E6F8F"/>
+  <path d="M670 110 L700 110 L947 390 L703 390 Z" fill="#1D3557" opacity="0.15"/>
+  <path d="M640 110 L700 110 L737 152 L718 146 L700 160 L682 147 L664 158 L646 146 L605 152 Z" fill="#FFFFFF"/>
+
+  <!-- Countryside (campiña) -->
+  <path d="M0 350 Q300 325 600 352 T1200 342 V440 H0 Z" fill="#9DB57A"/>
+  <path d="M0 382 Q300 362 600 386 T1200 378 V440 H0 Z" fill="#7E9C5E"/>
+
+  <!-- Sillar houses -->
+  <g fill="#EDE6DA">
+    <rect x="0" y="405" width="90" height="35"/>
+    <rect x="90" y="395" width="70" height="45"/>
+    <rect x="160" y="410" width="60" height="30"/>
+    <rect x="560" y="400" width="80" height="40"/>
+    <rect x="640" y="410" width="90" height="30"/>
+    <rect x="730" y="396" width="70" height="44"/>
+    <rect x="800" y="408" width="60" height="32"/>
+    <rect x="970" y="402" width="90" height="38"/>
+    <rect x="1060" y="392" width="70" height="48"/>
+    <rect x="1130" y="406" width="70" height="34"/>
+  </g>
+  <g fill="#1D3557" opacity="0.25">
+    <path d="M30 440 V425 A8 8 0 0 1 46 425 V440 Z"/>
+    <path d="M115 440 V420 A10 10 0 0 1 135 420 V440 Z"/>
+    <path d="M590 440 V422 A9 9 0 0 1 608 422 V440 Z"/>
+    <path d="M680 440 V426 A8 8 0 0 1 696 426 V440 Z"/>
+    <path d="M755 440 V420 A10 10 0 0 1 775 420 V440 Z"/>
+    <path d="M1005 440 V424 A9 9 0 0 1 1023 424 V440 Z"/>
+    <path d="M1085 440 V418 A10 10 0 0 1 1105 418 V440 Z"/>
+    <path d="M1155 440 V426 A8 8 0 0 1 1171 426 V440 Z"/>
+  </g>
+
+  <!-- Church with dome -->
+  <rect x="860" y="385" width="110" height="55" fill="#F8F5F0"/>
+  <path d="M885 385 A30 30 0 0 1 945 385 Z" fill="#F8F5F0"/>
+  <rect x="910" y="345" width="10" height="12" fill="#F8F5F0"/>
+  <rect x="914" y="333" width="2" height="12" fill="#5E6F8F"/>
+  <rect x="910" y="337" width="10" height="2" fill="#5E6F8F"/>
+  <path d="M905 440 V412 A10 10 0 0 1 925 412 V440 Z" fill="#1D3557" opacity="0.3"/>
+
+  <!-- Cathedral -->
+  <g fill="#F8F5F0">
+    <rect x="220" y="380" width="340" height="60"/>
+    <rect x="350" y="360" width="80" height="20"/>
+    <path d="M345 360 L390 338 L435 360 Z"/>
+    <rect x="230" y="320" width="50" height="60"/>
+    <rect x="238" y="295" width="34" height="25"/>
+    <path d="M238 295 A17 17 0 0 1 272 295 Z"/>
+    <rect x="500" y="320" width="50" height="60"/>
+    <rect x="508" y="295" width="34" height="25"/>
+    <path d="M508 295 A17 17 0 0 1 542 295 Z"/>
+  </g>
+  <rect x="215" y="376" width="350" height="6" fill="#E4DCCF"/>
+  <g fill="#5E6F8F">
+    <rect x="254" y="264" width="2" height="14"/>
+    <rect x="249" y="268" width="12" height="2"/>
+    <rect x="524" y="264" width="2" height="14"/>
+    <rect x="519" y="268" width="12" height="2"/>
+  </g>
+  <g fill="#1D3557" opacity="0.3">
+    <path d="M246 365 V345 A9 9 0 0 1 264 345 V365 Z"/>
+    <path d="M250 315 V305 A5 5 0 0 1 260 305 V315 Z"/>
+    <path d="M516 365 V345 A9 9 0 0 1 534 345 V365 Z"/>
+    <path d="M520 315 V305 A5 5 0 0 1 530 305 V315 Z"/>
+    <path d="M235 440 V425 A13 13 0 0 1 261 425 V440 Z"/>
+    <path d="M280 440 V425 A13 13 0 0 1 306 425 V440 Z"/>
+    <path d="M325 440 V425 A13 13 0 0 1 351 425 V440 Z"/>
+    <path d="M376 440 V418 A14 14 0 0 1 404 418 V440 Z"/>
+    <path d="M429 440 V425 A13 13 0 0 1 455 425 V440 Z"/>
+    <path d="M474 440 V425 A13 13 0 0 1 500 425 V440 Z"/>
+    <path d="M519 440 V425 A13 13 0 0 1 545 425 V440 Z"/>
+  </g>
+
+  <!-- Plaza and palm trees -->
+  <rect x="0" y="440" width="1200" height="60" fill="#E4DCCF"/>
+  <use href="#palm" transform="translate(150 415)"/>
+  <use href="#palm" transform="translate(620 415)"/>
+  <use href="#palm" transform="translate(800 420)"/>
+  <use href="#palm" transform="translate(1100 415)"/>
+</svg>

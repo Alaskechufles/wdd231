@@ -1,6 +1,45 @@
 @media screen and (min-width: 640px) {
 
   /* ------------------------------------------------------ */
+  /* Home Page: 2-column layout */
+  .home {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "hero hero"
+      "events events"
+      "weather forecast"
+      "spotlights spotlights";
+  }
+
+  .hero {
+    grid-area: hero;
+  }
+
+  .events {
+    grid-area: events;
+  }
+
+  .weather {
+    grid-area: weather;
+  }
+
+  .forecast {
+    grid-area: forecast;
+  }
+
+  .spotlights {
+    grid-area: spotlights;
+  }
+
+  .hero img {
+    height: auto;
+  }
+
+  .spotlight-cards {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  /* ------------------------------------------------------ */
   /* Directory Page */
   .directory-intro h1 {
     font-size: 2.5rem;

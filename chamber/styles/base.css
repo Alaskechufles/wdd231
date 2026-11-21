@@ -17,8 +17,11 @@
   --silver-color: #D9DDE3;
   --light-color: #E8ECF2;
   --shadow-color: #00000026; /* black at 15% opacity */
+  --overlay-color: #F8F5F0E6; /* sillar white at 90% opacity */
   /* Fonts */
   --main-font: "Montserrat", Arial, sans-serif;
+  /* Shapes */
+  --radius: 8px;
 }
 
 /* ------------------------------------------------------ */
@@ -47,8 +50,15 @@ a {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   color: var(--primary-color);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
 }
 
 /* ------------------------------------------------------ */
@@ -140,13 +150,219 @@ header {
 }
 
 /* ------------------------------------------------------ */
-/* Directory Page */
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
+/* Shared Components (used on more than one page) */
+
+/* White card: Home sections, spotlights and directory grid */
+.card,
+.grid section {
+  background-color: var(--white-color);
+  border-top: 5px solid var(--primary-color);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--shadow-color);
 }
 
+.card {
+  padding: 1.25rem;
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 1rem;
+}
+
+.card a,
+#members a {
+  overflow-wrap: anywhere;
+}
+
+/* Membership badge */
+.membership {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  white-space: nowrap;
+}
+
+.level-1 {
+  background-color: var(--white-color);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.level-2 {
+  background-color: var(--silver-color);
+}
+
+.level-3 {
+  background-color: var(--gold-color);
+}
+
+/* Call to action button */
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--secondary-color);
+  color: var(--white-color);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.cta:hover {
+  background-color: var(--gold-color);
+  color: var(--text-color);
+}
+
+/* ------------------------------------------------------ */
+/* Home Page */
+.home {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Hero: image on top, text and call to action below (mobile) */
+.hero img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: 55% center;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.hero-content {
+  padding: 1.25rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  text-align: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.hero-content h1 {
+  color: var(--white-color);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.hero-content p {
+  margin: 0 0 1rem;
+}
+
+/* Events */
+.event-list,
+.forecast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.event-list time {
+  flex: 0 0 56px;
+  padding: 0.25rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+.event-list time span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.event-list h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.event-list p {
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* Weather */
+.weather-now {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weather-now p {
+  margin: 0.15rem 0;
+}
+
+.temperature {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.description {
+  text-transform: capitalize;
+}
+
+/* OpenWeatherMap icons are light, so they need a dark background */
+.weather-now img,
+.forecast-list img {
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.forecast-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--light-color);
+}
+
+.forecast-list li:last-child {
+  border-bottom: none;
+}
+
+/* Spotlights */
+.spotlights h2 {
+  margin: 0 0 1rem;
+}
+
+.spotlight-cards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.spotlight h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.spotlight-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.spotlight-body p {
+  margin: 0.25rem 0;
+}
+
+/* ------------------------------------------------------ */
+/* Directory Page */
 .directory-intro {
   text-align: center;
   margin: 1rem 0 2rem;
@@ -191,33 +407,6 @@ main {
   margin: 0.25rem 0;
 }
 
-#members section a {
-  overflow-wrap: anywhere;
-}
-
-.membership {
-  display: inline-block;
-  padding: 0.15rem 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: 1rem;
-  white-space: nowrap;
-}
-
-.level-1 {
-  background-color: var(--white-color);
-  color: var(--primary-color);
-  border: 1px solid var(--primary-color);
-}
-
-.level-2 {
-  background-color: var(--silver-color);
-}
-
-.level-3 {
-  background-color: var(--gold-color);
-}
-
 /* Grid view */
 .grid {
   display: grid;
@@ -228,10 +417,6 @@ main {
 .grid section {
   padding: 1.5rem 1rem;
   text-align: center;
-  background-color: var(--white-color);
-  border-top: 5px solid var(--primary-color);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px var(--shadow-color);
 }
 
 .grid .info {

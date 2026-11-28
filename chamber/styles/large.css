@@ -54,6 +54,32 @@
   }
 
   /* ------------------------------------------------------ */
+  /* Join Page: form on the left, membership cards on the right */
+  .join {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "intro intro"
+      "form levels";
+    align-items: start;
+  }
+
+  .join .page-intro {
+    grid-area: intro;
+  }
+
+  .join-form {
+    grid-area: form;
+  }
+
+  .levels {
+    grid-area: levels;
+  }
+
+  .level-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* ------------------------------------------------------ */
   /* Directory Page - List view as a table-like row */
   .list section {
     display: grid;

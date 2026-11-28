@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Arequipa Chamber of Commerce | Membership</title>
+  <meta name="description"
+    content="Become a member of the Arequipa Chamber of Commerce. Compare NP, Bronze, Silver and Gold memberships and apply online today.">
+  <meta name="author" content="Diego Andres Huarsaya Cruz">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Open Graph (preview when the page is shared on social media) -->
+  <meta property="og:title" content="Join the Arequipa Chamber of Commerce | Membership">
+  <meta property="og:description"
+    content="Grow your business with the Arequipa Chamber of Commerce. Choose the membership that fits you and enjoy events, training and promotion.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alaskechufles.github.io/wdd231/chamber/images/og-image.png">
+  <meta property="og:url" content="https://alaskechufles.github.io/wdd231/chamber/join.html">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <!-- Scripts -->
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/join.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Arequipa Chamber of Commerce logo" width="60" height="60">
+        <span>
+          <span class="brand-name">Arequipa</span>
+          <span class="brand-subtitle">Chamber of Commerce</span>
+        </span>
+      </a>
+      <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+      <nav id="primary-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="directory.html">Directory</a></li>
+          <li class="active"><a href="join.html" aria-current="page">Join</a></li>
+          <li><a href="discover.html">Discover</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="join">
+    <section class="page-intro">
+      <h1>Join the Chamber</h1>
+      <p>Become part of the business community of Arequipa. Fill out the application and choose the membership level
+        that fits your business.</p>
+    </section>
+
+    <form class="card join-form" method="get" action="thankyou.html">
+      <p>Fields marked with * are required.</p>
+
+      <fieldset>
+        <legend>Your Information</legend>
+
+        <label>First Name *
+          <input type="text" name="first-name" title="Enter your first name" autocomplete="given-name" required>
+        </label>
+
+        <label>Last Name *
+          <input type="text" name="last-name" title="Enter your last name" autocomplete="family-name" required>
+        </label>
+
+        <label>Organizational Title
+          <small>At least 7 characters: letters, hyphens and spaces only.</small>
+          <input type="text" name="org-title" title="At least 7 characters: letters, hyphens and spaces only"
+            autocomplete="organization-title" pattern="[A-Za-z\-\s]{7,}">
+        </label>
+
+        <label>Email *
+          <input type="email" name="email" title="Enter a valid email address" autocomplete="email"
+            placeholder="name@example.com" required>
+        </label>
+
+        <label>Mobile Phone *
+          <input type="tel" name="phone" title="Enter your mobile phone number" autocomplete="tel" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your Business</legend>
+
+        <label>Business Name *
+          <input type="text" name="organization" title="Enter the name of your business or organization"
+            autocomplete="organization" required>
+        </label>
+
+        <label>Membership Level *
+          <select name="membership" title="Choose a membership level" required>
+            <option value="" disabled selected>Choose a membership level</option>
+            <option value="np">NP Membership (non-profit, no fee)</option>
+            <option value="bronze">Bronze Membership</option>
+            <option value="silver">Silver Membership</option>
+            <option value="gold">Gold Membership</option>
+          </select>
+        </label>
+
+        <label>Business Description
+          <textarea name="description" rows="4" title="Tell us about your business or organization"></textarea>
+        </label>
+      </fieldset>
+
+      <input type="hidden" name="timestamp" id="timestamp">
+
+      <input type="submit" class="cta" value="Submit Application">
+    </form>
+
+    <section class="levels">
+      <h2>Membership Levels</h2>
+      <div class="level-cards">
+        <article class="card level-card level-np">
+          <h3>NP Membership</h3>
+          <p class="price">Free <span>non-profit</span></p>
+          <button type="button" class="link-button" data-modal="modal-np">Learn more about NP</button>
+        </article>
+        <article class="card level-card level-bronze">
+          <h3>Bronze Membership</h3>
+          <p class="price">S/ 60 <span>per month</span></p>
+          <button type="button" class="link-button" data-modal="modal-bronze">Learn more about Bronze</button>
+        </article>
+        <article class="card level-card level-silver">
+          <h3>Silver Membership</h3>
+          <p class="price">S/ 150 <span>per month</span></p>
+          <button type="button" class="link-button" data-modal="modal-silver">Learn more about Silver</button>
+        </article>
+        <article class="card level-card level-gold">
+          <h3>Gold Membership</h3>
+          <p class="price">S/ 300 <span>per month</span></p>
+          <button type="button" class="link-button" data-modal="modal-gold">Learn more about Gold</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Membership benefits modals -->
+    <dialog id="modal-np" class="modal level-np">
+      <h2>NP Membership</h2>
+      <p class="price">Free <span>for non-profit organizations</span></p>
+      <ul>
+        <li>Listing in the online business directory</li>
+        <li>Monthly chamber newsletter</li>
+        <li>Access to community networking events</li>
+      </ul>
+      <button type="button" class="cta modal-close">Close</button>
+    </dialog>
+
+    <dialog id="modal-bronze" class="modal level-bronze">
+      <h2>Bronze Membership</h2>
+      <p class="price">S/ 60 <span>per month</span></p>
+      <ul>
+        <li>Everything in NP Membership</li>
+        <li>Directory listing with your logo</li>
+        <li>10% discount on chamber events and workshops</li>
+        <li>1 free training every 3 months</li>
+      </ul>
+      <button type="button" class="cta modal-close">Close</button>
+    </dialog>
+
+    <dialog id="modal-silver" class="modal level-silver">
+      <h2>Silver Membership</h2>
+      <p class="price">S/ 150 <span>per month</span></p>
+      <ul>
+        <li>Everything in Bronze Membership</li>
+        <li>Spotlight position on the home page</li>
+        <li>20% discount on chamber events and workshops</li>
+        <li>1 free training every month</li>
+        <li>Your logo in the monthly newsletter</li>
+      </ul>
+      <button type="button" class="cta modal-close">Close</button>
+    </dialog>
+
+    <dialog id="modal-gold" class="modal level-gold">
+      <h2>Gold Membership</h2>
+      <p class="price">S/ 300 <span>per month</span></p>
+      <ul>
+        <li>Everything in Silver Membership</li>
+        <li>Priority spotlight position on the home page</li>
+        <li>Unlimited free trainings</li>
+        <li>Free tickets to all events for 2 employees</li>
+        <li>Sponsor booth at the annual business fair</li>
+        <li>Feature on the chamber's social media</li>
+      </ul>
+      <button type="button" class="cta modal-close">Close</button>
+    </dialog>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-contact">
+        <p class="footer-title">Arequipa Chamber of Commerce</p>
+        <address>
+          Calle La Merced 101<br>
+          Arequipa, Peru<br>
+          <a href="tel:+51987654321">+51 987654321</a><br>
+          <a href="mailto:info@aqpchamber.pe">info@aqpchamber.pe</a>
+        </address>
+      </div>
+
+      <div class="social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+          <img src="images/facebook.png" alt="Facebook" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <img src="images/instagram.png" alt="Instagram" width="32" height="32">
+        </a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener">
+          <img src="images/twitter.png" alt="Twitter" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <img src="images/linkedin.png" alt="LinkedIn" width="32" height="32">
+        </a>
+      </div>
+
+      <div class="footer-info">
+        <p>WDD 231 - Web Frontend Development I</p>
+        <p>Diego Andres Huarsaya Cruz</p>
+        <p>&copy; <span id="currentyear"></span> Arequipa Chamber of Commerce</p>
+        <p id="lastModified"></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

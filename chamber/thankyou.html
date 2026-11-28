@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You for Joining | Arequipa Chamber of Commerce</title>
+  <meta name="description"
+    content="Thank you for applying to the Arequipa Chamber of Commerce. Review the information you submitted and discover what comes next.">
+  <meta name="author" content="Diego Andres Huarsaya Cruz">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Open Graph (preview when the page is shared on social media) -->
+  <meta property="og:title" content="Thank You for Joining | Arequipa Chamber of Commerce">
+  <meta property="og:description"
+    content="Thank you for applying to the Arequipa Chamber of Commerce. Review the information you submitted and discover what comes next.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alaskechufles.github.io/wdd231/chamber/images/og-image.png">
+  <meta property="og:url" content="https://alaskechufles.github.io/wdd231/chamber/thankyou.html">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <!-- Scripts -->
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/thankyou.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Arequipa Chamber of Commerce logo" width="60" height="60">
+        <span>
+          <span class="brand-name">Arequipa</span>
+          <span class="brand-subtitle">Chamber of Commerce</span>
+        </span>
+      </a>
+      <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+      <nav id="primary-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="directory.html">Directory</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="discover.html">Discover</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1>Thank you for joining!</h1>
+      <p>We received your application to the Arequipa Chamber of Commerce. Our team will contact you within 2
+        business days to complete your membership.</p>
+    </section>
+
+    <section class="card thanks">
+      <h2>Your Application</h2>
+      <dl class="results">
+        <dt>First Name</dt>
+        <dd id="first-name"></dd>
+        <dt>Last Name</dt>
+        <dd id="last-name"></dd>
+        <dt>Email</dt>
+        <dd id="email"></dd>
+        <dt>Mobile Phone</dt>
+        <dd id="phone"></dd>
+        <dt>Business Name</dt>
+        <dd id="organization"></dd>
+        <dt>Submitted</dt>
+        <dd id="timestamp"></dd>
+      </dl>
+      <a href="index.html" class="cta">Back to Home</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-contact">
+        <p class="footer-title">Arequipa Chamber of Commerce</p>
+        <address>
+          Calle La Merced 101<br>
+          Arequipa, Peru<br>
+          <a href="tel:+51987654321">+51 987654321</a><br>
+          <a href="mailto:info@aqpchamber.pe">info@aqpchamber.pe</a>
+        </address>
+      </div>
+
+      <div class="social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+          <img src="images/facebook.png" alt="Facebook" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <img src="images/instagram.png" alt="Instagram" width="32" height="32">
+        </a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener">
+          <img src="images/twitter.png" alt="Twitter" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <img src="images/linkedin.png" alt="LinkedIn" width="32" height="32">
+        </a>
+      </div>
+
+      <div class="footer-info">
+        <p>WDD 231 - Web Frontend Development I</p>
+        <p>Diego Andres Huarsaya Cruz</p>
+        <p>&copy; <span id="currentyear"></span> Arequipa Chamber of Commerce</p>
+        <p id="lastModified"></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

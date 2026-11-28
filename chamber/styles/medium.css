@@ -40,15 +40,21 @@
   }
 
   /* ------------------------------------------------------ */
-  /* Directory Page */
-  .directory-intro h1 {
+  /* Page title and introduction */
+  .page-intro h1 {
     font-size: 2.5rem;
   }
 
-  .directory-intro p {
+  .page-intro p {
     max-width: 700px;
     margin: 0 auto;
     font-size: 1.1rem;
+  }
+
+  /* ------------------------------------------------------ */
+  /* Join Page: membership cards in 2 columns below the form */
+  .level-cards {
+    grid-template-columns: 1fr 1fr;
   }
 
   /* ------------------------------------------------------ */

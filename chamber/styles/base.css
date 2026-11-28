@@ -15,7 +15,10 @@
   --white-color: #FFFFFF;
   --gold-color: #E9C46A;
   --silver-color: #D9DDE3;
+  --bronze-color: #B87333;
   --light-color: #E8ECF2;
+  --border-color: #7A8599; /* form fields, 3:1 contrast on white */
+  --backdrop-color: #1D355799; /* primary at 60% opacity (modals) */
   --shadow-color: #00000026; /* black at 15% opacity */
   --overlay-color: #F8F5F0E6; /* sillar white at 90% opacity */
   /* Fonts */
@@ -199,15 +202,19 @@ header {
   background-color: var(--gold-color);
 }
 
-/* Call to action button */
+/* Call to action button (links, buttons and submit inputs) */
 .cta {
   display: inline-block;
   padding: 0.75rem 1.5rem;
   background-color: var(--secondary-color);
   color: var(--white-color);
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
+  border: none;
   border-radius: 6px;
+  cursor: pointer;
 }
 
 .cta:hover {
@@ -361,17 +368,19 @@ header {
   margin: 0.25rem 0;
 }
 
-/* ------------------------------------------------------ */
-/* Directory Page */
-.directory-intro {
+/* Page title and introduction (Directory, Join and Thank You pages) */
+.page-intro {
   text-align: center;
   margin: 1rem 0 2rem;
 }
 
-.directory-intro h1 {
+.page-intro h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
 }
+
+/* ------------------------------------------------------ */
+/* Directory Page */
 
 .view-buttons {
   display: flex;
@@ -444,6 +453,213 @@ header {
 .list img,
 .list .info {
   display: none;
+}
+
+/* ------------------------------------------------------ */
+/* Join Page */
+.join {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Form: one column, labels above the fields (easy eye tracking) */
+.join-form fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--light-color);
+  border-radius: var(--radius);
+}
+
+.join-form legend {
+  padding: 0 0.5rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.join-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.join-form small {
+  display: block;
+  font-weight: 400;
+}
+
+.join-form input:not([type="submit"]),
+.join-form select,
+.join-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--white-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.join-form input:focus,
+.join-form select:focus,
+.join-form textarea:focus {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+/* Only show errors after the user has interacted with the field */
+.join-form input:user-invalid,
+.join-form select:user-invalid {
+  border: 2px solid var(--secondary-color);
+}
+
+.join-form .cta {
+  width: 100%;
+}
+
+/* Membership cards */
+.levels h2 {
+  margin: 0 0 1rem;
+}
+
+.level-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.level-card h3 {
+  margin: 0;
+}
+
+.price {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.price span {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Top border color for each level (cards and modals) */
+.level-np {
+  border-top-color: var(--primary-color);
+}
+
+.level-bronze {
+  border-top-color: var(--bronze-color);
+}
+
+.level-silver {
+  border-top-color: var(--silver-color);
+}
+
+.level-gold {
+  border-top-color: var(--gold-color);
+}
+
+/* Animation when the page loads: the cards slide in one after another */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.level-card {
+  animation: slide-in 0.8s ease-out both;
+}
+
+.level-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.level-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.level-card:nth-child(4) {
+  animation-delay: 0.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-card {
+    animation: none;
+  }
+}
+
+/* Modals (benefits of each level) */
+.modal {
+  width: 90%;
+  max-width: 480px;
+  padding: 1.5rem;
+  border: none;
+  border-top: 6px solid var(--primary-color);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.modal::backdrop {
+  background-color: var(--backdrop-color);
+}
+
+.modal h2 {
+  margin: 0;
+}
+
+.modal ul {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+.modal li {
+  margin-bottom: 0.4rem;
+}
+
+/* ------------------------------------------------------ */
+/* Thank You Page */
+.thanks {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.results dt {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.results dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------ */

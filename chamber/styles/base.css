@@ -368,7 +368,7 @@ header {
   margin: 0.25rem 0;
 }
 
-/* Page title and introduction (Directory, Join and Thank You pages) */
+/* Page title and introduction (Directory, Join, Thank You and Discover pages) */
 .page-intro {
   text-align: center;
   margin: 1rem 0 2rem;
@@ -660,6 +660,108 @@ header {
 .results dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------ */
+/* Discover Page */
+
+/* Page layout (small screens): everything in one column */
+.discover {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-areas:
+    "intro"
+    "visit"
+    "places"
+    "facts";
+}
+
+.discover .page-intro {
+  grid-area: intro;
+}
+
+/* Visit message */
+.visit {
+  grid-area: visit;
+  border-top-color: var(--gold-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+.visit p {
+  margin: 0;
+}
+
+/* Arequipa at a Glance */
+.facts {
+  grid-area: facts;
+}
+
+.facts dl {
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0 0 0.75rem;
+}
+
+/* Places of interest */
+.places {
+  grid-area: places;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Card layout (small screens): title, photo, address, description, button */
+.place {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-areas:
+    "title"
+    "photo"
+    "address"
+    "description"
+    "button";
+}
+
+.place h2 {
+  grid-area: title;
+  margin: 0;
+}
+
+.place figure {
+  grid-area: photo;
+  justify-self: center;
+  margin: 0;
+  overflow: hidden; /* keeps the zoomed image inside the frame on hover */
+  border-radius: 6px;
+}
+
+.place img {
+  display: block;
+}
+
+.place address {
+  grid-area: address;
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.place p {
+  grid-area: description;
+  margin: 0;
+}
+
+.place .cta {
+  grid-area: button;
+  justify-self: start;
 }
 
 /* ------------------------------------------------------ */

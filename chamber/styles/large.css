@@ -1,4 +1,4 @@
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1025px) {
 
   /* ------------------------------------------------------ */
   /* Header and Navigation */
@@ -77,6 +77,48 @@
 
   .level-cards {
     grid-template-columns: 1fr;
+  }
+
+  /* ------------------------------------------------------ */
+  /* Discover Page: places on the left, visit message and facts on the right */
+  .discover {
+    grid-template-columns: 3fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "intro intro"
+      "places visit"
+      "places facts";
+    align-items: start;
+  }
+
+  .places {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Card layout: photo on top, button at the bottom of the card */
+  .place {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      "photo"
+      "title"
+      "address"
+      "description"
+      "button";
+    padding: 1rem;
+  }
+
+  .place h2 {
+    font-size: 1.15rem;
+  }
+
+  /* Facts: back to one column in the sidebar */
+  .facts dl {
+    display: block;
+  }
+
+  .facts dd {
+    margin: 0 0 0.75rem;
   }
 
   /* ------------------------------------------------------ */

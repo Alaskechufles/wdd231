@@ -25,7 +25,7 @@ async function showStats() {
     { value: businesses.filter((business) => business.delivery).length, label: "offer delivery or home service" }
   ];
 
-  statsList.innerHTML = stats.map((stat) => `<li><strong>${stat.value}</strong> ${stat.label}</li>`).join("");
+  statsList.innerHTML = stats.map((stat) => `<li class="panel tint"><strong>${stat.value}</strong> ${stat.label}</li>`).join("");
 }
 
 showStats();

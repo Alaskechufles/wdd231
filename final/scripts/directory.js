@@ -81,7 +81,7 @@ function render() {
   if (results.length === 0) {
     resultsStatus.textContent = "No businesses found.";
     cardsContainer.innerHTML = `
-      <div class="message">
+      <div class="panel message">
         <p>No businesses match your search. Try another word or clear the filters.</p>
         <button type="button" class="button button--outline" data-clear>Clear all filters</button>
       </div>`;
@@ -107,24 +107,17 @@ function renderPagination(totalPages) {
     return;
   }
 
+  // The current page is a filled button; the other pages are outlined
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
   pagination.innerHTML = `
-    <button type="button" class="page-button" data-page="${state.page - 1}" ${state.page === 1 ? "disabled" : ""}>
+    <button type="button" class="button button--outline" data-page="${state.page - 1}" ${state.page === 1 ? "disabled" : ""}>
       <span aria-hidden="true">‹</span> Prev
     </button>
-    <ol class="page-numbers">
-      ${pages.map((page) => `
-        <li>
-          <button type="button" class="page-button" data-page="${page}" ${page === state.page ? 'aria-current="page"' : ""}>
-            <span class="visually-hidden">Page </span>${page}
-          </button>
-        </li>`).join("")}
-    </ol>
-    <p class="page-status">
-      <span aria-hidden="true">${state.page} / ${totalPages}</span>
-      <span class="visually-hidden">Page ${state.page} of ${totalPages}</span>
-    </p>
-    <button type="button" class="page-button" data-page="${state.page + 1}" ${state.page === totalPages ? "disabled" : ""}>
+    ${pages.map((page) => page === state.page
+      ? `<button type="button" class="button page-number" data-page="${page}" aria-current="page" aria-label="Page ${page}">${page}</button>`
+      : `<button type="button" class="button button--outline page-number" data-page="${page}" aria-label="Page ${page}">${page}</button>`).join("")}
+    <span class="page-status">Page ${state.page} of ${totalPages}</span>
+    <button type="button" class="button button--outline" data-page="${state.page + 1}" ${state.page === totalPages ? "disabled" : ""}>
       Next <span aria-hidden="true">›</span>
     </button>`;
 }
@@ -258,7 +251,7 @@ async function init() {
   if (!data) {
     resultsStatus.textContent = "The directory could not be loaded.";
     cardsContainer.innerHTML = `
-      <div class="message">
+      <div class="panel message">
         <p>Sorry, we could not load the businesses right now. Please check your connection and refresh the page.</p>
       </div>`;
     return;
@@ -283,7 +276,7 @@ async function init() {
     .map((district) => `<option value="${district.name}">${district.name}</option>`)
     .join(""));
   quickFilters.innerHTML = data.categories
-    .map((category) => `<button type="button" class="chip" data-category="${category.name}" aria-pressed="false">${category.name}</button>`)
+    .map((category) => `<button type="button" class="button button--outline chip" data-category="${category.name}" aria-pressed="false">${category.name}</button>`)
     .join("");
 
   // Filters that come in the link, e.g. index.html?category=Food from the Categories page

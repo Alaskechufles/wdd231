@@ -34,20 +34,18 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="button skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
+    <div class="container row header-inner">
+      <a class="row brand" href="index.html">
         <img src="images/logo.svg" alt="" width="44" height="44">
         <span>Emprende<span class="brand-accent">AQP</span></span>
       </a>
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+      <button class="button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+        aria-controls="site-nav"></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
+        <ul class="plain">
           <li><a href="index.html">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html" aria-current="page">Districts</a></li>
@@ -59,24 +57,21 @@
   </header>
 
   <main id="main">
-    <section class="container page-intro">
+    <div class="container">
       <p class="eyebrow">Browse</p>
       <h1>Businesses by District</h1>
-      <p class="lead">Buying close to home saves time and keeps money in your neighborhood. Choose your district to see
+      <p class="lead measure">Buying close to home saves time and keeps money in your neighborhood. Choose your district to see
         the ventures that work near you.</p>
       <p class="count" id="browse-summary">Loading districts…</p>
-    </section>
-
-    <section class="container section" aria-label="Districts">
-      <div class="group-grid" id="groups" data-group="district">
+      <div class="grid cols-2 cols-3" id="groups" data-group="district">
         <noscript>
-          <p class="message">Please turn on JavaScript to see the districts.</p>
+          <p class="panel message">Please turn on JavaScript to see the districts.</p>
         </noscript>
       </div>
-    </section>
+    </div>
 
-    <section class="register-banner" aria-labelledby="banner-title">
-      <div class="container banner-inner">
+    <section class="banner tint" aria-labelledby="banner-title">
+      <div class="container row banner-inner">
         <div>
           <h2 id="banner-title">Do you run a small business in Arequipa?</h2>
           <p>Add it to EmprendeAQP for free and let customers in your district find you.</p>
@@ -87,17 +82,17 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container grid footer-grid">
       <div>
-        <a class="brand" href="index.html">
+        <p class="row brand">
           <img src="images/logo.svg" alt="" width="40" height="40" loading="lazy">
           <span>Emprende<span class="brand-accent">AQP</span></span>
-        </a>
+        </p>
         <p>Find, contact and support local entrepreneurs in Arequipa. Share your story with #EmprendeAQP.</p>
       </div>
       <nav aria-label="Footer">
-        <h2 class="footer-title">Explore</h2>
-        <ul class="footer-links">
+        <h2>Explore</h2>
+        <ul class="plain">
           <li><a href="index.html">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html">Districts</a></li>
@@ -106,18 +101,18 @@
         </ul>
       </nav>
       <div>
-        <h2 class="footer-title">Contact</h2>
+        <h2>Contact</h2>
         <address>
           <a href="mailto:hello@emprendeaqp.xyz">hello@emprendeaqp.xyz</a><br>
           Arequipa, Peru
         </address>
-        <ul class="footer-links">
+        <ul class="plain">
           <li><a href="about.html#attributions">Attributions</a></li>
           <li><a href="../project/site-plan.html">Site plan</a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="container footer-bottom small">
       <p>&copy; <span id="current-year">2026</span> EmprendeAQP · Diego Andres Huarsaya Cruz · WDD 231 Final Project</p>
       <p>Demo project: the businesses, people and phone numbers on this site are fictional.</p>
       <p id="last-modified"></p>

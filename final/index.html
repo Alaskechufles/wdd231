@@ -34,20 +34,18 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="button skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
+    <div class="container row header-inner">
+      <a class="row brand" href="index.html">
         <img src="images/logo.svg" alt="" width="44" height="44">
         <span>Emprende<span class="brand-accent">AQP</span></span>
       </a>
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+      <button class="button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+        aria-controls="site-nav"></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
+        <ul class="plain">
           <li><a href="index.html" aria-current="page">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html">Districts</a></li>
@@ -60,29 +58,29 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-inner">
+      <div class="container grid hero-inner">
         <div>
           <p class="eyebrow">Arequipa, Peru</p>
           <h1 id="hero-title">Find, contact and support local entrepreneurs</h1>
-          <p class="lead">Discover home kitchens, artisans, designers and services run by young people and adults in
-            Arequipa. Search by name, filter by category or district and reach them in one tap.</p>
+          <p class="lead measure">Discover home kitchens, artisans, designers and services run by young people and
+            adults in Arequipa. Search by name, filter by category or district and reach them in one tap.</p>
         </div>
         <img class="hero-art" src="images/hero.svg"
           alt="Illustration of the Misti volcano behind three small market stalls" width="480" height="360"
           loading="lazy">
-        <form class="search-form" id="search-form" role="search" aria-label="Search the directory">
-          <div class="search-field">
+        <form class="grid panel tint search-form" id="search-form" role="search" aria-label="Search the directory">
+          <div class="field">
             <label for="search-input">Search by name or product</label>
             <input type="search" id="search-input" name="q" placeholder="Try “cake”, “alpaca” or “repair”"
               autocomplete="off">
           </div>
-          <div>
+          <div class="field">
             <label for="category-select">Category</label>
             <select id="category-select" name="category">
               <option value="all">All categories</option>
             </select>
           </div>
-          <div>
+          <div class="field">
             <label for="district-select">District</label>
             <select id="district-select" name="district">
               <option value="all">All districts</option>
@@ -90,66 +88,65 @@
           </div>
           <button class="button button--accent" type="submit">Search</button>
         </form>
-        <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick category filters"></div>
+        <div class="row quick-filters" id="quick-filters" role="group" aria-label="Quick category filters"></div>
       </div>
     </section>
 
-    <section class="container section" aria-labelledby="results-title">
-      <div class="results-bar">
+    <section class="container" aria-labelledby="results-title">
+      <div class="row results-bar">
         <div>
           <h2 class="section-title" id="results-title" tabindex="-1">Local Businesses</h2>
-          <p class="results-status" id="results-status" aria-live="polite">Loading businesses…</p>
+          <p id="results-status" aria-live="polite">Loading businesses…</p>
         </div>
-        <div class="results-tools">
-          <button class="button button--outline filters-toggle" id="filters-toggle" type="button"
-            aria-expanded="false" aria-controls="filters">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters
-          </button>
-          <div class="sort-field">
-            <label for="sort-select">Sort by</label>
-            <select id="sort-select">
-              <option value="name-asc">Name (A–Z)</option>
-              <option value="name-desc">Name (Z–A)</option>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-          </div>
+        <button class="button button--outline filters-toggle" id="filters-toggle" type="button"
+          aria-expanded="false" aria-controls="filters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters
+        </button>
+        <div class="field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
         </div>
       </div>
 
-      <div class="directory-layout">
-        <aside class="filters" id="filters" aria-labelledby="filters-title">
+      <div class="grid directory-layout">
+        <aside class="panel tint filters" id="filters" aria-labelledby="filters-title">
           <h3 id="filters-title">Filters</h3>
           <fieldset>
             <legend>Contact by</legend>
-            <label class="check"><input type="checkbox" name="contact" value="WhatsApp"> <span>WhatsApp</span></label>
-            <label class="check"><input type="checkbox" name="contact" value="Call"> <span>Phone call</span></label>
+            <label class="row"><input type="checkbox" name="contact" value="WhatsApp"> <span>WhatsApp</span></label>
+            <label class="row"><input type="checkbox" name="contact" value="Call"> <span>Phone call</span></label>
           </fieldset>
           <fieldset>
             <legend>Service</legend>
-            <label class="check"><input type="checkbox" id="delivery-filter"> <span>Delivery or home service</span></label>
+            <label class="row"><input type="checkbox" id="delivery-filter"> <span>Delivery or home service</span></label>
           </fieldset>
           <fieldset>
             <legend>My list</legend>
-            <label class="check"><input type="checkbox" id="saved-filter"> <span>Saved businesses only
-              <span id="saved-count">(0)</span></span></label>
+            <label class="row"><input type="checkbox" id="saved-filter"> <span>Saved businesses only
+                <span id="saved-count">(0)</span></span></label>
           </fieldset>
-          <button type="button" class="link-button" data-clear>Clear all filters</button>
+          <button type="button" class="button button--outline" data-clear>Clear all filters</button>
         </aside>
 
         <div>
-          <div class="cards" id="cards">
+          <div class="grid cols-2 cols-3" id="cards">
             <noscript>
-              <p class="message">Please turn on JavaScript to browse the directory.</p>
+              <p class="panel message">Please turn on JavaScript to browse the directory.</p>
             </noscript>
           </div>
-          <nav class="pagination" id="pagination" aria-label="Pagination" hidden></nav>
+          <nav class="row pagination" id="pagination" aria-label="Pagination" hidden></nav>
         </div>
       </div>
     </section>
 
-    <section class="register-banner" aria-labelledby="banner-title">
-      <div class="container banner-inner">
+    <section class="banner tint" aria-labelledby="banner-title">
+      <div class="container row banner-inner">
         <div>
           <h2 id="banner-title">Do you run a small business in Arequipa?</h2>
           <p>Add it to EmprendeAQP for free and let customers in your district find you.</p>
@@ -159,24 +156,22 @@
     </section>
 
     <dialog class="modal" id="business-modal" aria-labelledby="modal-title">
-      <div class="modal-content">
-        <h2 id="modal-title">Business details</h2>
-      </div>
+      <h2 id="modal-title">Business details</h2>
     </dialog>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container grid footer-grid">
       <div>
-        <a class="brand" href="index.html">
+        <p class="row brand">
           <img src="images/logo.svg" alt="" width="40" height="40" loading="lazy">
           <span>Emprende<span class="brand-accent">AQP</span></span>
-        </a>
+        </p>
         <p>Find, contact and support local entrepreneurs in Arequipa. Share your story with #EmprendeAQP.</p>
       </div>
       <nav aria-label="Footer">
-        <h2 class="footer-title">Explore</h2>
-        <ul class="footer-links">
+        <h2>Explore</h2>
+        <ul class="plain">
           <li><a href="index.html">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html">Districts</a></li>
@@ -185,18 +180,18 @@
         </ul>
       </nav>
       <div>
-        <h2 class="footer-title">Contact</h2>
+        <h2>Contact</h2>
         <address>
           <a href="mailto:hello@emprendeaqp.xyz">hello@emprendeaqp.xyz</a><br>
           Arequipa, Peru
         </address>
-        <ul class="footer-links">
+        <ul class="plain">
           <li><a href="about.html#attributions">Attributions</a></li>
           <li><a href="../project/site-plan.html">Site plan</a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="container footer-bottom small">
       <p>&copy; <span id="current-year">2026</span> EmprendeAQP · Diego Andres Huarsaya Cruz · WDD 231 Final Project</p>
       <p>Demo project: the businesses, people and phone numbers on this site are fictional.</p>
       <p id="last-modified"></p>

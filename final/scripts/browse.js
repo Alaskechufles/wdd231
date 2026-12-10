@@ -22,16 +22,18 @@ function groupBusinesses(businesses) {
 
 function categoryCard(category, list) {
   return `
-    <article class="group-card">
+    <article class="card">
       <img src="${category.image}" alt="" width="400" height="250" loading="lazy">
-      <div class="group-body">
+      <div class="card-body">
         <h2>${category.name}</h2>
         <p class="count">${countLabel(list.length)}</p>
         <p>${category.description}</p>
-        <ul class="name-list">
-          ${list.map((business) => `<li>${business.name} <span class="hint">· ${business.district}</span></li>`).join("")}
+        <ul>
+          ${list.map((business) => `<li>${business.name} <span class="small">· ${business.district}</span></li>`).join("")}
         </ul>
-        <a class="button" href="index.html?category=${encodeURIComponent(category.name)}">See ${category.name} businesses</a>
+        <div class="row actions">
+          <a class="button" href="index.html?category=${encodeURIComponent(category.name)}">See ${category.name} businesses</a>
+        </div>
       </div>
     </article>`;
 }
@@ -39,18 +41,20 @@ function categoryCard(category, list) {
 function districtCard(district, list) {
   const categories = [...new Set(list.map((business) => business.category))];
   return `
-    <article class="group-card">
-      <div class="group-body">
+    <article class="card">
+      <div class="card-body">
         <h2>${district.name}</h2>
         <p class="count">${countLabel(list.length)}</p>
         <p>${district.description}</p>
-        <ul class="tag-list" aria-label="Categories in ${district.name}">
-          ${categories.map((category) => `<li class="tag">${category}</li>`).join("")}
+        <ul class="row plain" aria-label="Categories in ${district.name}">
+          ${categories.map((category) => `<li class="tag small">${category}</li>`).join("")}
         </ul>
-        <ul class="name-list">
+        <ul>
           ${list.map((business) => `<li>${business.name}</li>`).join("")}
         </ul>
-        <a class="button" href="index.html?district=${encodeURIComponent(district.name)}">See businesses in ${district.name}</a>
+        <div class="row actions">
+          <a class="button" href="index.html?district=${encodeURIComponent(district.name)}">See businesses in ${district.name}</a>
+        </div>
       </div>
     </article>`;
 }

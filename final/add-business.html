@@ -34,20 +34,18 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="button skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
+    <div class="container row header-inner">
+      <a class="row brand" href="index.html">
         <img src="images/logo.svg" alt="" width="44" height="44">
         <span>Emprende<span class="brand-accent">AQP</span></span>
       </a>
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+      <button class="button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+        aria-controls="site-nav"></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
+        <ul class="plain">
           <li><a href="index.html">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html">Districts</a></li>
@@ -59,136 +57,136 @@
   </header>
 
   <main id="main">
-    <section class="container page-intro">
+    <div class="container">
       <p class="eyebrow">For entrepreneurs</p>
       <h1>Add Your Business</h1>
-      <p class="lead">Listing your venture on EmprendeAQP is free. Tell us about your business and we will publish it
+      <p class="lead measure">Listing your venture on EmprendeAQP is free. Tell us about your business and we will publish it
         after a quick review.</p>
-    </section>
 
-    <div class="container section form-layout">
-      <form class="form-card" id="business-form" action="confirmation.html" method="get">
-        <p class="hint">Fields marked with <span class="required">*</span> are required.</p>
+      <div class="grid form-layout">
+        <form class="panel" id="business-form" action="confirmation.html" method="get">
+          <p class="small">Fields marked with <span class="required">*</span> are required.</p>
 
-        <fieldset>
-          <legend>About you</legend>
-          <div class="field">
-            <label for="full-name">Full name <span class="required">*</span></label>
-            <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="3" required>
-          </div>
-          <div class="field-row">
+          <fieldset class="grid">
+            <legend>About you</legend>
             <div class="field">
-              <label for="email">Email <span class="required">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com"
-                required>
+              <label for="full-name">Full name <span class="required">*</span></label>
+              <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="3" required>
+            </div>
+            <div class="grid cols-2">
+              <div class="field">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com"
+                  required>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel"
+                  pattern="(\+?51 ?)?9[0-9]{2} ?[0-9]{3} ?[0-9]{3}" placeholder="987 654 321"
+                  aria-describedby="phone-hint" required>
+                <span class="small" id="phone-hint">9 digits, starting with 9.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grid">
+            <legend>Your business</legend>
+            <div class="field">
+              <label for="business-name">Business name <span class="required">*</span></label>
+              <input type="text" id="business-name" name="business-name" autocomplete="organization" required>
+            </div>
+            <div class="grid cols-2">
+              <div class="field">
+                <label for="category">Category <span class="required">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="">Choose a category</option>
+                  <option>Food</option>
+                  <option>Crafts</option>
+                  <option>Fashion</option>
+                  <option>Beauty</option>
+                  <option>Tech</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="district">District <span class="required">*</span></label>
+                <select id="district" name="district" required>
+                  <option value="">Choose a district</option>
+                  <option>Alto Selva Alegre</option>
+                  <option>Cayma</option>
+                  <option>Cercado</option>
+                  <option>Cerro Colorado</option>
+                  <option>José Luis Bustamante y Rivero</option>
+                  <option>Mariano Melgar</option>
+                  <option>Paucarpata</option>
+                  <option>Sachaca</option>
+                  <option>Yanahuara</option>
+                  <option>Other district in Arequipa</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label for="phone">Mobile number <span class="required">*</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel"
-                pattern="(\+?51 ?)?9[0-9]{2} ?[0-9]{3} ?[0-9]{3}" placeholder="987 654 321"
-                aria-describedby="phone-hint" required>
-              <span class="hint" id="phone-hint">9 digits, starting with 9.</span>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Your business</legend>
-          <div class="field">
-            <label for="business-name">Business name <span class="required">*</span></label>
-            <input type="text" id="business-name" name="business-name" autocomplete="organization" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="category">Category <span class="required">*</span></label>
-              <select id="category" name="category" required>
-                <option value="">Choose a category</option>
-                <option>Food</option>
-                <option>Crafts</option>
-                <option>Fashion</option>
-                <option>Beauty</option>
-                <option>Tech</option>
-              </select>
+              <label for="description">Short description <span class="required">*</span></label>
+              <textarea id="description" name="description" rows="4" minlength="20" maxlength="160"
+                aria-describedby="description-count" required></textarea>
+              <span class="small" id="description-count">0 / 160 characters</span>
             </div>
             <div class="field">
-              <label for="district">District <span class="required">*</span></label>
-              <select id="district" name="district" required>
-                <option value="">Choose a district</option>
-                <option>Alto Selva Alegre</option>
-                <option>Cayma</option>
-                <option>Cercado</option>
-                <option>Cerro Colorado</option>
-                <option>José Luis Bustamante y Rivero</option>
-                <option>Mariano Melgar</option>
-                <option>Paucarpata</option>
-                <option>Sachaca</option>
-                <option>Yanahuara</option>
-                <option>Other district in Arequipa</option>
-              </select>
+              <label for="products">Main products or services</label>
+              <input type="text" id="products" name="products" placeholder="Example: cakes, alfajores, party trays">
             </div>
-          </div>
-          <div class="field">
-            <label for="description">Short description <span class="required">*</span></label>
-            <textarea id="description" name="description" rows="4" minlength="20" maxlength="160"
-              aria-describedby="description-count" required></textarea>
-            <span class="hint" id="description-count">0 / 160 characters</span>
-          </div>
-          <div class="field">
-            <label for="products">Main products or services</label>
-            <input type="text" id="products" name="products" placeholder="Example: cakes, alfajores, party trays">
-          </div>
-          <div class="field">
-            <label for="social">Instagram or TikTok</label>
-            <input type="text" id="social" name="social" pattern="@?[A-Za-z0-9._]{2,30}" placeholder="@yourbusiness"
-              aria-describedby="social-hint">
-            <span class="hint" id="social-hint">Letters, numbers, dots and underscores only.</span>
-          </div>
-        </fieldset>
+            <div class="field">
+              <label for="social">Instagram or TikTok</label>
+              <input type="text" id="social" name="social" pattern="@?[A-Za-z0-9._]{2,30}"
+                placeholder="@yourbusiness" aria-describedby="social-hint">
+              <span class="small" id="social-hint">Letters, numbers, dots and underscores only.</span>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>Contact methods <span class="required">*</span></legend>
-          <p class="hint">How can customers reach you? Choose at least one.</p>
-          <label class="check"><input type="checkbox" name="contact" value="WhatsApp"> <span>WhatsApp</span></label>
-          <label class="check"><input type="checkbox" name="contact" value="Call"> <span>Phone call</span></label>
-        </fieldset>
+          <fieldset>
+            <legend>Contact methods <span class="required">*</span></legend>
+            <p class="small">How can customers reach you? Choose at least one.</p>
+            <label class="row"><input type="checkbox" name="contact" value="WhatsApp"> <span>WhatsApp</span></label>
+            <label class="row"><input type="checkbox" name="contact" value="Call"> <span>Phone call</span></label>
+          </fieldset>
 
-        <fieldset>
-          <legend>Final details</legend>
-          <label class="check"><input type="checkbox" name="delivery" value="yes"> <span>I offer delivery or home
-            service</span></label>
-          <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I confirm that this
-            information is correct and agree that it can be published in the directory.
-            <span class="required">*</span></span></label>
-        </fieldset>
+          <fieldset>
+            <legend>Final details</legend>
+            <label class="row"><input type="checkbox" name="delivery" value="yes"> <span>I offer delivery or home
+                service</span></label>
+            <label class="row"><input type="checkbox" name="consent" value="yes" required> <span>I confirm that this
+                information is correct and agree that it can be published in the directory.
+                <span class="required">*</span></span></label>
+          </fieldset>
 
-        <input type="hidden" name="timestamp" id="timestamp">
-        <button class="button button--accent" type="submit">Submit my business</button>
-      </form>
+          <input type="hidden" name="timestamp" id="timestamp">
+          <button class="button button--accent" type="submit">Submit my business</button>
+        </form>
 
-      <aside class="panel" aria-labelledby="why-title">
-        <h2 id="why-title">Why join?</h2>
-        <ul>
-          <li><strong>It is free.</strong> No fees or commissions, ever.</li>
-          <li><strong>Get found nearby.</strong> Customers can filter by your district and category.</li>
-          <li><strong>Direct contact.</strong> Customers reach you by WhatsApp or phone, with no middlemen.</li>
-          <li><strong>Quick review.</strong> Your listing goes live within three business days.</li>
-        </ul>
-      </aside>
+        <aside class="panel" aria-labelledby="why-title">
+          <h2 id="why-title">Why join?</h2>
+          <ul>
+            <li><strong>It is free.</strong> No fees or commissions, ever.</li>
+            <li><strong>Get found nearby.</strong> Customers can filter by your district and category.</li>
+            <li><strong>Direct contact.</strong> Customers reach you by WhatsApp or phone, with no middlemen.</li>
+            <li><strong>Quick review.</strong> Your listing goes live within three business days.</li>
+          </ul>
+        </aside>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container grid footer-grid">
       <div>
-        <a class="brand" href="index.html">
+        <p class="row brand">
           <img src="images/logo.svg" alt="" width="40" height="40" loading="lazy">
           <span>Emprende<span class="brand-accent">AQP</span></span>
-        </a>
+        </p>
         <p>Find, contact and support local entrepreneurs in Arequipa. Share your story with #EmprendeAQP.</p>
       </div>
       <nav aria-label="Footer">
-        <h2 class="footer-title">Explore</h2>
-        <ul class="footer-links">
+        <h2>Explore</h2>
+        <ul class="plain">
           <li><a href="index.html">Directory</a></li>
           <li><a href="categories.html">Categories</a></li>
           <li><a href="districts.html">Districts</a></li>
@@ -197,18 +195,18 @@
         </ul>
       </nav>
       <div>
-        <h2 class="footer-title">Contact</h2>
+        <h2>Contact</h2>
         <address>
           <a href="mailto:hello@emprendeaqp.xyz">hello@emprendeaqp.xyz</a><br>
           Arequipa, Peru
         </address>
-        <ul class="footer-links">
+        <ul class="plain">
           <li><a href="about.html#attributions">Attributions</a></li>
           <li><a href="../project/site-plan.html">Site plan</a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="container footer-bottom small">
       <p>&copy; <span id="current-year">2026</span> EmprendeAQP · Diego Andres Huarsaya Cruz · WDD 231 Final Project</p>
       <p>Demo project: the businesses, people and phone numbers on this site are fictional.</p>
       <p id="last-modified"></p>

@@ -3,27 +3,32 @@
     {
       "name": "Food",
       "description": "Home kitchens, bakeries, desserts and coffee made with local ingredients.",
-      "image": "images/businesses/la-cocina-de-rosa.svg"
+      "image": "images/businesses/la-cocina-de-rosa.svg",
+      "imageAlt": "Illustration of a red stuffed rocoto pepper on a plate"
     },
     {
       "name": "Crafts",
       "description": "Handmade pieces by local artisans: alpaca knitwear, pottery, sillar carvings and candles.",
-      "image": "images/businesses/hilos-de-alpaca.svg"
+      "image": "images/businesses/hilos-de-alpaca.svg",
+      "imageAlt": "Illustration of a ball of red yarn with two knitting needles"
     },
     {
       "name": "Fashion",
       "description": "Clothing, bags and hats designed and sewn in Arequipa.",
-      "image": "images/businesses/warmi-bags.svg"
+      "image": "images/businesses/warmi-bags.svg",
+      "imageAlt": "Illustration of an orange handbag with a band of Andean diamond patterns"
     },
     {
       "name": "Beauty",
       "description": "Haircuts, nail care and natural cosmetics from neighborhood studios.",
-      "image": "images/businesses/nina-nails.svg"
+      "image": "images/businesses/nina-nails.svg",
+      "imageAlt": "Illustration of a bottle of red nail polish with sparkles"
     },
     {
       "name": "Tech",
       "description": "Phone repair, web design and patient tech classes for every age.",
-      "image": "images/businesses/pixel-andino.svg"
+      "image": "images/businesses/pixel-andino.svg",
+      "imageAlt": "Illustration of a laptop showing lines of code"
     }
   ],
   "districts": [

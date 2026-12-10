@@ -23,7 +23,7 @@ function groupBusinesses(businesses) {
 function categoryCard(category, list) {
   return `
     <article class="card">
-      <img src="${category.image}" alt="" width="400" height="250" loading="lazy">
+      <img src="${category.image}" alt="${category.imageAlt}" width="400" height="250" loading="lazy">
       <div class="card-body">
         <h2>${category.name}</h2>
         <p class="count">${countLabel(list.length)}</p>

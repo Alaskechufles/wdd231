@@ -1,7 +1,7 @@
 // Categories and Districts pages: groups the businesses and shows one card per group
 
-import { initLayout } from "./layout.mjs";
-import { getDirectory } from "./data.mjs";
+import { initLayout } from "./layout.js";
+import { getDirectory } from "./data.js";
 
 initLayout();
 

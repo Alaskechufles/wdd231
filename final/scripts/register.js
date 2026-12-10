@@ -1,6 +1,6 @@
 // Add Your Business page: form helpers
 
-import { initLayout } from "./layout.mjs";
+import { initLayout } from "./layout.js";
 
 initLayout();
 

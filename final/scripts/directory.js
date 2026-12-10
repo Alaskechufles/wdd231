@@ -1,10 +1,10 @@
 // Directory (home page): search, filters, sorting, pagination, saved businesses and details modal
 
-import { initLayout } from "./layout.mjs";
-import { getDirectory } from "./data.mjs";
-import { businessCard } from "./templates.mjs";
-import { createBusinessModal } from "./modal.mjs";
-import { getFavorites, toggleFavorite, getSortPreference, saveSortPreference } from "./storage.mjs";
+import { initLayout } from "./layout.js";
+import { getDirectory } from "./data.js";
+import { businessCard } from "./templates.js";
+import { createBusinessModal } from "./modal.js";
+import { getFavorites, toggleFavorite, getSortPreference, saveSortPreference } from "./storage.js";
 
 initLayout();
 

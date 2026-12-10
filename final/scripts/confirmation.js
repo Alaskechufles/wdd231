@@ -1,6 +1,6 @@
 // Confirmation page (form action): shows the data sent from the Add Your Business form
 
-import { initLayout } from "./layout.mjs";
+import { initLayout } from "./layout.js";
 
 initLayout();
 

@@ -1,7 +1,7 @@
 // About page: "EmprendeAQP in numbers", calculated from the directory data
 
-import { initLayout } from "./layout.mjs";
-import { getDirectory } from "./data.mjs";
+import { initLayout } from "./layout.js";
+import { getDirectory } from "./data.js";
 
 initLayout();
 

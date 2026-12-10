@@ -13,8 +13,6 @@
   --color-text: #1F2933;
   --color-tint: #E4EDEE;
   --color-overlay: #1F2933B3;
-  --font-heading: "Poppins", Arial, sans-serif;
-  --border: 2px solid var(--color-primary);
   --radius: 0.75rem;
 }
 
@@ -43,7 +41,7 @@ h2,
 h3 {
   margin: 0 0 0.5rem;
   color: var(--color-primary);
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
   line-height: 1.25;
 }
 
@@ -94,7 +92,7 @@ select,
 textarea {
   width: 100%;
   padding: 0.5rem 0.75rem;
-  border: var(--border);
+  border: 2px solid var(--color-primary);
   border-radius: 0.5rem;
   background-color: var(--color-background);
 }
@@ -118,7 +116,7 @@ fieldset {
 legend {
   margin-bottom: 0.5rem;
   color: var(--color-primary);
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
   font-weight: 600;
 }
 
@@ -133,7 +131,7 @@ dd {
 }
 
 details {
-  border-bottom: var(--border);
+  border-bottom: 2px solid var(--color-primary);
 }
 
 summary {
@@ -231,11 +229,11 @@ label.row {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  border: var(--border);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
   background-color: var(--color-primary);
   color: var(--color-background);
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -295,7 +293,7 @@ label.row {
 /* Panels and cards */
 .panel {
   padding: 1.25rem;
-  border: var(--border);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
 }
 
@@ -308,14 +306,14 @@ label.row {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--border);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
 }
 
 .card img,
 .modal img {
   width: 100%;
-  border-bottom: var(--border);
+  border-bottom: 2px solid var(--color-primary);
 }
 
 .card-body {
@@ -369,7 +367,7 @@ label.row {
 }
 
 .brand {
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 1.375rem;
 }
 
@@ -398,7 +396,7 @@ label.row {
 .site-nav a {
   display: block;
   padding: 0.625rem 0.75rem;
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 .nav-cta {
@@ -410,7 +408,7 @@ label.row {
 /* ------------------------------------------------------ */
 /* Home page */
 .hero {
-  border-bottom: var(--border);
+  border-bottom: 2px solid var(--color-primary);
 }
 
 .hero-art {
@@ -455,7 +453,7 @@ label.row {
 }
 
 .banner {
-  border-top: var(--border);
+  border-top: 2px solid var(--color-primary);
 }
 
 .banner-inner {
@@ -467,7 +465,7 @@ label.row {
 .modal {
   width: min(40rem, 100% - 2rem);
   padding: 0;
-  border: var(--border);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius);
   background-color: var(--color-background);
   color: var(--color-text);
@@ -487,7 +485,7 @@ label.row {
 .stats strong {
   display: block;
   color: var(--color-primary);
-  font-family: var(--font-heading);
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 2rem;
 }
 

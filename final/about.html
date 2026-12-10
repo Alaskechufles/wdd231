@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About EmprendeAQP | Supporting Local Entrepreneurs in Arequipa</title>
+  <meta name="description" content="Learn about EmprendeAQP, a free directory that connects customers with small businesses run by young people and adults in Arequipa, Peru.">
+  <meta name="author" content="Diego Andres Huarsaya Cruz">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Open Graph (preview when the page is shared on social media) -->
+  <meta property="og:title" content="About EmprendeAQP | Supporting Local Entrepreneurs in Arequipa">
+  <meta property="og:description" content="Learn about EmprendeAQP, a free directory that connects customers with small businesses run by young people and adults in Arequipa, Peru.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EmprendeAQP">
+  <meta property="og:url" content="https://alaskechufles.github.io/wdd231/final/about.html">
+  <meta property="og:image" content="https://alaskechufles.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EmprendeAQP logo beside an illustration of the Misti volcano and three market stalls">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <!-- Scripts (ES module) -->
+  <script type="module" src="scripts/about.mjs"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Emprende<span class="brand-accent">AQP</span></span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Directory</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="districts.html">Districts</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a class="nav-cta" href="add-business.html">Add business</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <p class="eyebrow">About us</p>
+      <h1>About EmprendeAQP</h1>
+      <p class="lead">EmprendeAQP is a free online directory that helps people in Arequipa find, contact and support
+        the small businesses run by their neighbors.</p>
+    </section>
+
+    <section class="container section" aria-labelledby="mission-title">
+      <h2 class="section-title" id="mission-title">Our Mission</h2>
+      <div class="text-block">
+        <p>Many young people and adults in Arequipa run small ventures: home-cooked food, handmade crafts, clothing,
+          beauty services and tech support. Most of them live only on social media or in WhatsApp groups, so they are
+          hard to find unless you already know them.</p>
+        <p>EmprendeAQP gathers these ventures in one place. Customers can search by name, browse by category or
+          district and contact each business with one tap. Every listing is free, because when neighbors buy from
+          neighbors, the money stays in the community and more families can turn an idea into a steady income.</p>
+      </div>
+      <ul class="stats" id="stats" aria-label="EmprendeAQP in numbers"></ul>
+    </section>
+
+    <section class="container section" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">How It Works</h2>
+      <div class="two-col">
+        <article class="panel">
+          <h3>For customers</h3>
+          <ol>
+            <li>Search the directory or browse it by category or district.</li>
+            <li>Open a business to see its products, hours and delivery options.</li>
+            <li>Contact the owner directly by WhatsApp or phone, with no middlemen and no fees.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3>For entrepreneurs</h3>
+          <ol>
+            <li>Fill out the <a href="add-business.html">Add your business</a> form. It takes about five minutes.</li>
+            <li>Our team reviews your information within three business days.</li>
+            <li>Your business appears in the directory, ready for customers to contact you.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+      <details>
+        <summary>Does it cost anything?</summary>
+        <p>No. Listing a business and using the directory are both free.</p>
+      </details>
+      <details>
+        <summary>Who can add a business?</summary>
+        <p>Any small venture based in the province of Arequipa that is run by its owner, from a student who sells
+          desserts to an adult with a home workshop.</p>
+      </details>
+      <details>
+        <summary>Does EmprendeAQP sell products or take payments?</summary>
+        <p>No. We only connect customers and entrepreneurs. Orders, prices and payments are agreed directly with each
+          business.</p>
+      </details>
+      <details>
+        <summary>How do I save my favorite businesses?</summary>
+        <p>Select the heart button on any business card. Your list is saved in this browser, and you can show only your
+          saved businesses with the “Saved businesses only” filter in the directory.</p>
+      </details>
+      <details>
+        <summary>Are these businesses real?</summary>
+        <p>Not yet. This site is a student project for the WDD 231 course, so the businesses, owners and phone numbers
+          are fictional examples.</p>
+      </details>
+    </section>
+
+    <section class="container section attributions" id="attributions" aria-labelledby="attributions-title">
+      <h2 class="section-title" id="attributions-title">Attributions</h2>
+      <ul>
+        <li>Fonts: <a href="https://fonts.google.com/specimen/Poppins">Poppins</a> by Indian Type Foundry and
+          <a href="https://fonts.google.com/specimen/Inter">Inter</a> by Rasmus Andersson, from Google Fonts, used
+          under the SIL Open Font License.</li>
+        <li>Logo, illustrations and icons: original artwork created for this project.</li>
+        <li>Business data: fictional examples written for this project.</li>
+      </ul>
+    </section>
+
+    <section class="register-banner" aria-labelledby="banner-title">
+      <div class="container banner-inner">
+        <div>
+          <h2 id="banner-title">Do you run a small business in Arequipa?</h2>
+          <p>Add it to EmprendeAQP for free and let customers in your district find you.</p>
+        </div>
+        <a class="button button--accent" href="add-business.html">Add your business</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span>Emprende<span class="brand-accent">AQP</span></span>
+        </a>
+        <p>Find, contact and support local entrepreneurs in Arequipa. Share your story with #EmprendeAQP.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Directory</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="districts.html">Districts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="add-business.html">Add your business</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Contact</h2>
+        <address>
+          <a href="mailto:hello@emprendeaqp.xyz">hello@emprendeaqp.xyz</a><br>
+          Arequipa, Peru
+        </address>
+        <ul class="footer-links">
+          <li><a href="about.html#attributions">Attributions</a></li>
+          <li><a href="../project/site-plan.html">Site plan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> EmprendeAQP · Diego Andres Huarsaya Cruz · WDD 231 Final Project</p>
+      <p>Demo project: the businesses, people and phone numbers on this site are fictional.</p>
+      <p id="last-modified"></p>
+    </div>
+  </footer>
+</body>
+
+</html>

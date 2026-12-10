@@ -1,0 +1,60 @@
+/* ------------------------------------------------------ */
+/* EmprendeAQP - Medium screens (tablet) */
+@media (min-width: 40em) {
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Search: two fields per row, search box and button across */
+  .search-form {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .search-field,
+  .search-form .button {
+    grid-column: 1 / -1;
+  }
+
+  /* Two business cards per row */
+  .cards,
+  .group-grid,
+  .two-col,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Numbered pages instead of "1 / 3" */
+  .page-numbers {
+    display: flex;
+  }
+
+  .page-status {
+    display: none;
+  }
+
+  .banner-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .details,
+  .summary {
+    grid-template-columns: 10rem 1fr;
+  }
+
+  .details dd,
+  .summary dd {
+    margin: 0;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}

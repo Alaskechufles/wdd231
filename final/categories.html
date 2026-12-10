@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Businesses by Category | EmprendeAQP</title>
+  <meta name="description" content="Browse local ventures in Arequipa by category: food, crafts, fashion, beauty and tech. See how many businesses each category has and who runs them.">
+  <meta name="author" content="Diego Andres Huarsaya Cruz">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Open Graph (preview when the page is shared on social media) -->
+  <meta property="og:title" content="Browse Businesses by Category | EmprendeAQP">
+  <meta property="og:description" content="Browse local ventures in Arequipa by category: food, crafts, fashion, beauty and tech. See how many businesses each category has and who runs them.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EmprendeAQP">
+  <meta property="og:url" content="https://alaskechufles.github.io/wdd231/final/categories.html">
+  <meta property="og:image" content="https://alaskechufles.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EmprendeAQP logo beside an illustration of the Misti volcano and three market stalls">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/medium.css">
+  <link rel="stylesheet" href="styles/large.css">
+  <!-- Scripts (ES module) -->
+  <script type="module" src="scripts/browse.mjs"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Emprende<span class="brand-accent">AQP</span></span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Directory</a></li>
+          <li><a href="categories.html" aria-current="page">Categories</a></li>
+          <li><a href="districts.html">Districts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="nav-cta" href="add-business.html">Add business</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro">
+      <p class="eyebrow">Browse</p>
+      <h1>Businesses by Category</h1>
+      <p class="lead">From home-cooked lunches to phone repairs: choose a category to see every local venture of that
+        type in the directory.</p>
+      <p class="count" id="browse-summary">Loading categories…</p>
+    </section>
+
+    <section class="container section" aria-label="Categories">
+      <div class="group-grid" id="groups" data-group="category">
+        <noscript>
+          <p class="message">Please turn on JavaScript to see the categories.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="register-banner" aria-labelledby="banner-title">
+      <div class="container banner-inner">
+        <div>
+          <h2 id="banner-title">Do you run a small business in Arequipa?</h2>
+          <p>Add it to EmprendeAQP for free and let customers in your district find you.</p>
+        </div>
+        <a class="button button--accent" href="add-business.html">Add your business</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span>Emprende<span class="brand-accent">AQP</span></span>
+        </a>
+        <p>Find, contact and support local entrepreneurs in Arequipa. Share your story with #EmprendeAQP.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Directory</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="districts.html">Districts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="add-business.html">Add your business</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Contact</h2>
+        <address>
+          <a href="mailto:hello@emprendeaqp.xyz">hello@emprendeaqp.xyz</a><br>
+          Arequipa, Peru
+        </address>
+        <ul class="footer-links">
+          <li><a href="about.html#attributions">Attributions</a></li>
+          <li><a href="../project/site-plan.html">Site plan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> EmprendeAQP · Diego Andres Huarsaya Cruz · WDD 231 Final Project</p>
+      <p>Demo project: the businesses, people and phone numbers on this site are fictional.</p>
+      <p id="last-modified"></p>
+    </div>
+  </footer>
+</body>
+
+</html>

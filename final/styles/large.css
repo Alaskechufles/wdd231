@@ -1,0 +1,105 @@
+/* ------------------------------------------------------ */
+/* EmprendeAQP - Large screens (desktop) */
+@media (min-width: 64em) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  /* Navigation links in a single row, no hamburger button */
+  .menu-button {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    flex-basis: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .site-nav a {
+    padding: 0.5rem 0;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: var(--color-highlight);
+  }
+
+  .site-nav .nav-cta {
+    margin-top: 0;
+    padding: 0.5rem 1rem;
+  }
+
+  /* Hero: text beside the illustration, search across */
+  .hero {
+    padding-block: 3rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr 20rem;
+    align-items: center;
+    column-gap: 3rem;
+  }
+
+  .hero-art {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .search-form,
+  .quick-filters {
+    grid-column: 1 / -1;
+  }
+
+  .search-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .search-field,
+  .search-form .button {
+    grid-column: auto;
+  }
+
+  /* Filters become a fixed left column */
+  .filters-toggle {
+    display: none;
+  }
+
+  .directory-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .filters {
+    position: sticky;
+    top: 1rem;
+    display: block;
+  }
+
+  .group-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .form-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* Three business cards per row when there is enough room */
+@media (min-width: 75em) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

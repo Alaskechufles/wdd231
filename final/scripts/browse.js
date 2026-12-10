@@ -23,13 +23,12 @@ function groupBusinesses(businesses) {
 function categoryCard(category, list) {
   return `
     <article class="card">
-      <img src="${category.image}" alt="${category.imageAlt}" width="400" height="250" loading="lazy">
       <div class="card-body">
         <h2>${category.name}</h2>
         <p class="count">${countLabel(list.length)}</p>
         <p>${category.description}</p>
         <ul>
-          ${list.map((business) => `<li>${business.name} <span class="small">· ${business.district}</span></li>`).join("")}
+          ${list.map((business) => `<li>${business.name}${business.district ? ` <span class="small">· ${business.district}</span>` : ""}</li>`).join("")}
         </ul>
         <div class="row actions">
           <a class="button" href="index.html?category=${encodeURIComponent(category.name)}">See ${category.name} businesses</a>

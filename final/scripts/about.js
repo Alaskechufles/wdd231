@@ -16,7 +16,7 @@ async function showStats() {
   }
 
   const { businesses } = data;
-  const uniqueCount = (key) => new Set(businesses.map((business) => business[key])).size;
+  const uniqueCount = (key) => new Set(businesses.map((business) => business[key]).filter(Boolean)).size;
 
   const stats = [
     { value: businesses.length, label: "local ventures listed" },

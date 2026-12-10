@@ -1,4 +1,5 @@
-// HTML templates (template literals) for business cards and the details modal
+// HTML templates (template literals) for business cards and the details modal.
+// Any field that is null or empty is left out of the page.
 
 /* Inline SVG icons; they take the text color of the button or link they are in */
 const icon = (paths) =>
@@ -12,9 +13,19 @@ const icons = {
   close: icon(`<path d="M6 6l12 12M18 6 6 18"/>`)
 };
 
+const hasValue = (value) => value !== null && value !== undefined && value !== "";
+
+/* Landlines are written with the area code (054 ...); the leading 0 is dropped after +51 */
+const localNumber = (phone) => phone.trim().replace(/^0/, "");
+const internationalDigits = (phone) => `51${localNumber(phone).replace(/\D/g, "")}`;
+
+const canContact = (business) => hasValue(business.phone) && business.contact?.length > 0;
+
 /* WhatsApp and Call buttons, only for the methods the business accepts */
 function contactLinks(business) {
-  const number = `51${business.phone.replace(/\D/g, "")}`;
+  if (!canContact(business)) return "";
+
+  const number = internationalDigits(business.phone);
   const message = encodeURIComponent(
     `Hello ${business.name}! I found you on EmprendeAQP and I would like more information.`
   );
@@ -26,12 +37,66 @@ function contactLinks(business) {
     .join("");
 }
 
+/* "@account" values are Instagram accounts; other values are page addresses such as facebook.com/page */
+function socialLink(social) {
+  const isInstagram = social.startsWith("@");
+  const url = isInstagram
+    ? `https://www.instagram.com/${social.slice(1)}`
+    : `https://${social.replace(/^https?:\/\//, "")}`;
+  const label = isInstagram ? `${social} on Instagram` : social;
+
+  return `<a href="${url}" target="_blank" rel="noopener" aria-label="${label} (opens in a new tab)">${label}</a>`;
+}
+
+function image(business, lazy) {
+  if (!hasValue(business.image)) return "";
+  return `<img src="${business.image}" alt="${business.imageAlt ?? ""}" width="400" height="250"${lazy ? ` loading="lazy"` : ""}>`;
+}
+
 function cardMeta(business) {
+  const district = hasValue(business.district)
+    ? `<span class="row">${icons.pin} ${business.district}</span>`
+    : "";
+
   return `
     <p class="row small">
       <span class="tag">${business.category}</span>
-      <span class="row">${icons.pin} ${business.district}</span>
+      ${district}
     </p>`;
+}
+
+/* "Run by ... · Since ..." with only the parts that exist */
+function ownerLine(business) {
+  const parts = [
+    hasValue(business.owner) ? `Run by ${business.owner}` : "",
+    hasValue(business.founded) ? `Since ${business.founded}` : ""
+  ].filter(Boolean);
+
+  return parts.length ? `<p class="small">${parts.join(" · ")}</p>` : "";
+}
+
+/* Term and description pairs for the details list; rows without a value are skipped */
+function detailRows(business) {
+  const rows = [
+    ["Run by", business.owner],
+    ["Open since", business.founded],
+    ["Products and services", business.products?.length
+      ? `<ul>${business.products.map((product) => `<li>${product}</li>`).join("")}</ul>`
+      : null],
+    ["Hours", business.hours],
+    ["Delivery or home service", typeof business.delivery === "boolean"
+      ? (business.delivery ? "Available" : "Not available")
+      : null],
+    ["Contact by", canContact(business)
+      ? `${business.contact.join(" or ")} · +51 ${localNumber(business.phone)}`
+      : null],
+    ["Social media", hasValue(business.social) ? socialLink(business.social) : null]
+  ];
+
+  return rows
+    .filter(([, value]) => hasValue(value))
+    .map(([term, value]) => `<dt>${term}</dt><dd>${value}</dd>`)
+    .join("");
 }
 
 function saveButton(business, isSaved, classes, label = "") {
@@ -41,12 +106,12 @@ function saveButton(business, isSaved, classes, label = "") {
 export function businessCard(business, isSaved) {
   return `
     <article class="card">
-      <img src="${business.image}" alt="${business.imageAlt}" width="400" height="250" loading="lazy">
+      ${image(business, true)}
       <div class="card-body">
         ${cardMeta(business)}
         <h3>${business.name}</h3>
-        <p>${business.description}</p>
-        <p class="small">Run by ${business.owner} · Since ${business.founded}</p>
+        ${hasValue(business.description) ? `<p>${business.description}</p>` : ""}
+        ${ownerLine(business)}
         <div class="row actions">
           <button type="button" class="button button--outline" data-details="${business.id}" aria-label="Details about ${business.name}">Details</button>
           ${contactLinks(business)}
@@ -59,26 +124,13 @@ export function businessCard(business, isSaved) {
 export function businessDetails(business, isSaved) {
   return `
     <button type="button" class="button button--outline icon-button" data-close aria-label="Close details">${icons.close}</button>
-    <img src="${business.image}" alt="${business.imageAlt}" width="400" height="250">
+    ${image(business, false)}
     <div class="card-body">
       ${cardMeta(business)}
       <h2 id="modal-title">${business.name}</h2>
-      <p>${business.details}</p>
+      ${hasValue(business.details) ? `<p>${business.details}</p>` : ""}
       <dl class="details">
-        <dt>Run by</dt>
-        <dd>${business.owner}</dd>
-        <dt>Open since</dt>
-        <dd>${business.founded}</dd>
-        <dt>Products and services</dt>
-        <dd><ul>${business.products.map((product) => `<li>${product}</li>`).join("")}</ul></dd>
-        <dt>Hours</dt>
-        <dd>${business.hours}</dd>
-        <dt>Delivery or home service</dt>
-        <dd>${business.delivery ? "Available" : "Not available"}</dd>
-        <dt>Contact by</dt>
-        <dd>${business.contact.join(" or ")} · +51 ${business.phone}</dd>
-        <dt>Social media</dt>
-        <dd>${business.social}</dd>
+        ${detailRows(business)}
       </dl>
       <div class="row actions">
         ${contactLinks(business)}

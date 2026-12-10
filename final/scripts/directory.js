@@ -61,7 +61,7 @@ function getResults() {
     .filter((business) => state.category === "all" || business.category === state.category)
     .filter((business) => state.district === "all" || business.district === state.district)
     .filter((business) => state.contact.length === 0
-      || state.contact.some((method) => business.contact.includes(method)))
+      || state.contact.some((method) => business.contact?.includes(method)))
     .filter((business) => !state.delivery || business.delivery)
     .filter((business) => !state.savedOnly || favorites.includes(business.id))
     .sort(sorters[state.sort]);
@@ -265,7 +265,7 @@ async function init() {
       business.district,
       business.owner,
       business.description,
-      ...business.products
+      ...(business.products ?? [])
     ].join(" "))
   }));
 
